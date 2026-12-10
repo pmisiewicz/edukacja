@@ -7,6 +7,7 @@ import { formatLength, generateRulerTasks } from './ruler';
 import { formatMass, generateScaleTasks, SCALES } from './scale';
 import { parseCustom } from './writing/letters';
 import { PATTERNS } from './writing/patterns';
+import { dictation, generateDictation, parseParts, TEXTS, textsPerPage } from './spelling';
 import { modules } from '.';
 
 describe('ruler', () => {
@@ -137,13 +138,51 @@ describe('all modules', () => {
       const options = Object.fromEntries(m.options.map((d) => [d.key, d.default]));
       for (const count of m.counts) {
         const tasks = m.generate(createRng(count), count, options);
-        expect(tasks.length).toBe(count);
+        expect(tasks.length).toBe(m.id === 'spelling' ? m.layout(count, options).rows : count);
         const ctx = { color: true, options, cellAspect: 4 };
         for (const t of tasks) {
           expect(m.renderTask(t, ctx)).toContain('<');
-          expect(m.renderAnswer(t, ctx)).toContain('<');
         }
       }
     }
+  });
+});
+
+describe('dictation', () => {
+  const opts = (o: Record<string, string | boolean>) => ({ text: 'random', length: 'medium', set: 'all', hints: true, custom: '', ...o });
+
+  it('every text has balanced brackets and gaps of every kind', () => {
+    for (const { body } of TEXTS) {
+      expect(body.split('[').length).toBe(body.split(']').length);
+      for (const k of ['rz', 'u', 'h'] as const) expect(dictation('', body, [k])).not.toBeNull();
+    }
+    expect(new Set(TEXTS.map((t) => t.id)).size).toBe(TEXTS.length);
+  });
+
+  it('fills the page with texts of the chosen length', () => {
+    for (const [length, n] of [['short', 3], ['medium', 2], ['long', 1]] as const) {
+      const tasks = generateDictation(createRng(4), opts({ length }));
+      expect(tasks).toHaveLength(n);
+      expect(textsPerPage(opts({ length }))).toBe(n);
+      const titles = TEXTS.filter((t) => t.length === length).map((t) => t.title);
+      expect(tasks.every((t) => titles.includes(t.title))).toBe(true);
+    }
+    expect(generateDictation(createRng(1), opts({ text: 'burza' })).map((t) => t.title)).toEqual(['Burza']);
+  });
+
+  it('only hides letters of the chosen kind', () => {
+    expect(parseParts('r[ó][ż]a', ['u']).parts).toEqual(['r', { answer: 'ó', kind: 'u' }, 'ż', 'a']);
+    for (const t of generateDictation(createRng(3), opts({ set: 'h', length: 'long' }))) {
+      const gaps = t.paragraphs.flat().filter((p) => typeof p !== 'string');
+      expect(gaps.length).toBeGreaterThan(0);
+      expect(gaps.every((g) => typeof g !== 'string' && g.kind === 'h')).toBe(true);
+    }
+  });
+
+  it('uses a custom text when given', () => {
+    const [t, ...rest] = generateDictation(createRng(1), opts({ custom: 'Ala ma k[o]ta.\nI psa.' }));
+    expect(rest).toHaveLength(0);
+    expect(t.paragraphs).toHaveLength(2);
+    expect(t.paragraphs[0]).toEqual(['Ala ma k', { answer: 'o', kind: null }, 'ta.']);
   });
 });

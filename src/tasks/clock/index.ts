@@ -81,8 +81,4 @@ export const clockModule: TaskModule<ClockTask> = {
     const cls = getBool(ctx.options, 'use24') ? 'answer dual' : 'answer';
     return `<div class="figure">${svg(t, ctx)}</div><div class="${cls}">${boxes}</div>`;
   },
-
-  renderAnswer(t, ctx) {
-    return `<div class="figure">${svg(t, ctx)}</div><div class="answer prompt">${answerText(t, ctx.options)}</div>`;
-  },
 };

@@ -149,9 +149,4 @@ export const scaleModule: TaskModule<ScaleTask> = {
         : '<span class="box wide"></span><span class="unit">g</span>';
     return `<div class="figure">${scaleSvg(kind, t.grams, ctx.color)}</div><div class="answer">${answer}</div>`;
   },
-
-  renderAnswer(t, ctx) {
-    const kind = kindOf(ctx.options);
-    return `<div class="figure">${scaleSvg(kind, t.grams, ctx.color)}</div><div class="answer prompt">${formatMass(t.grams, kind)}</div>`;
-  },
 };

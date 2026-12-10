@@ -1,7 +1,7 @@
 import { getBool, getString } from '../../core/options';
 import { randomInt, type Rng } from '../../core/rng';
 import type { RenderContext, TaskModule } from '../../core/types';
-import { format12, type ClockTask } from '../clock/generator';
+import type { ClockTask } from '../clock/generator';
 import { clockSvg } from '../clock/render';
 
 export interface ElapsedTask {
@@ -124,12 +124,5 @@ export const elapsedModule: TaskModule<ElapsedTask> = {
       ? '<span class="box wide"></span><span class="unit">min</span>'
       : '<span class="box"></span><span class="unit">godz.</span><span class="box wide"></span><span class="unit">min</span>';
     return `${figure(t, ctx)}<div class="answer">${answer}</div>`;
-  },
-
-  renderAnswer(t, ctx) {
-    if (isAfter(ctx)) {
-      return `<div class="question">za ${formatDuration(t.minutes)}</div>${figure(t, ctx)}<div class="answer prompt">${format12(endTime(t))}</div>`;
-    }
-    return `${figure(t, ctx)}<div class="answer prompt">${formatDuration(t.minutes)}</div>`;
   },
 };

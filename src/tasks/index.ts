@@ -9,6 +9,7 @@ import { scaleModule } from './scale';
 import { thermometerModule } from './thermometer';
 import { lettersModule } from './writing/letters';
 import { patternsModule } from './writing/patterns';
+import { spellingModule } from './spelling';
 
 /** All available worksheet types, in picker order (grouped by `category`). Register new task modules here. */
 export const modules: AnyTaskModule[] = [
@@ -22,6 +23,7 @@ export const modules: AnyTaskModule[] = [
   moneyModule,
   patternsModule,
   lettersModule,
+  spellingModule,
 ];
 
 export function getModule(id: string): AnyTaskModule {

@@ -102,12 +102,10 @@ export function renderPanel(root: HTMLElement, modules: AnyTaskModule[], state: 
     } else if (d.type === 'number') {
       optionControls.push(field(d.label, numberInput(d)));
     } else if (d.type === 'text') {
-      const input = el('input', {
-        type: 'text',
-        value: String(ts.options[d.key]),
-        placeholder: d.placeholder ?? '',
-        maxLength: d.maxLength,
-      });
+      const common = { value: String(ts.options[d.key]), placeholder: d.placeholder ?? '', maxLength: d.maxLength };
+      const input: HTMLInputElement | HTMLTextAreaElement = d.multiline
+        ? el('textarea', { ...common, rows: 6 })
+        : el('input', { ...common, type: 'text' });
       input.addEventListener('change', () => h.change((s) => (s.perTask[m.id].options[d.key] = input.value), true));
       optionControls.push(field(d.label, input));
     } else {
@@ -148,12 +146,11 @@ export function renderPanel(root: HTMLElement, modules: AnyTaskModule[], state: 
       el('legend', {}, ['Zadanie']),
       field('Rodzaj karty', taskSelect),
       ...optionControls,
-      field('Liczba zadań na stronie', countSelect),
+      ...(m.hideCount?.(ts.options) ? [] : [field('Liczba zadań na stronie', countSelect)]),
     ]),
     el('fieldset', {}, [
       el('legend', {}, ['Karta']),
       field('Polecenie', instruction),
-      checkbox('Dołącz klucz odpowiedzi (osobna strona)', state.answers, (v) => h.change((s) => (s.answers = v))),
       checkbox('Druk w kolorze', state.color, (v) => h.change((s) => (s.color = v))),
     ]),
     el('div', { className: 'seed' }, [el('span', {}, [`Kod karty: ${state.seed}`]), copyBtn]),

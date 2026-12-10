@@ -68,9 +68,4 @@ export const thermometerModule: TaskModule<ThermometerTask> = {
     return `<div class="figure">${thermometerSvg({ temperature: t.temperature, color: ctx.color })}</div>
       <div class="answer"><span class="box wide"></span><span class="unit">°C</span></div>`;
   },
-
-  renderAnswer(t, ctx) {
-    return `<div class="figure">${thermometerSvg({ temperature: t.temperature, color: ctx.color })}</div>
-      <div class="answer prompt">${formatTemperature(t.temperature)}</div>`;
-  },
 };

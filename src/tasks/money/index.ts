@@ -168,7 +168,4 @@ export const moneyModule: TaskModule<MoneyTask> = {
       : '<span class="box wide"></span><span class="unit">zł</span>';
     return `<div class="figure">${moneySvg(t, ctx.color)}</div><div class="answer">${answer}</div>`;
   },
-
-  renderAnswer: (t, ctx) =>
-    `<div class="figure">${moneySvg(t, ctx.color)}</div><div class="answer prompt">${formatMoney(t.total)}</div>`,
 };

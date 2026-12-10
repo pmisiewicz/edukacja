@@ -14,7 +14,7 @@ export function cellAspect(layout: GridLayout): number {
   return w / h;
 }
 
-/** Renders the worksheet (and optionally the answer key) as A4 pages. */
+/** Renders the worksheet as an A4 page. */
 export function renderSheets(m: AnyTaskModule, state: AppState): string {
   const ts = state.perTask[m.id];
   const rng = createRng(hashSeed(`${state.seed}:${m.id}`));
@@ -25,17 +25,17 @@ export function renderSheets(m: AnyTaskModule, state: AppState): string {
   const gridStyle = `--cols:${layout.columns};--rows:${layout.rows}`;
   const footer = `<footer class="sheet-footer">Kod karty: ${escapeHtml(state.seed)}</footer>`;
 
-  const cells = (render: (t: unknown) => string) =>
+  const cells =
     tasks.length === 0
       ? '<p class="sheet-message">Nie da się ułożyć zadań dla tych ustawień — sprawdź zakresy w panelu (np. czy „od” nie jest większe niż „do”).</p>'
       : tasks
       .map(
         (t, i) =>
-          `<div class="cell">${m.numbered === false ? '' : `<span class="cell-no">${i + 1}.</span>`}${render(t)}</div>`,
+          `<div class="cell">${m.numbered === false ? '' : `<span class="cell-no">${i + 1}.</span>`}${m.renderTask(t, ctx)}</div>`,
       )
       .join('');
 
-  let html = `
+  return `
     <section class="page">
       <header class="sheet-header">
         <div class="fields">
@@ -44,19 +44,7 @@ export function renderSheets(m: AnyTaskModule, state: AppState): string {
         </div>
         <h1 class="instruction">${instruction}</h1>
       </header>
-      <div class="grid" style="${gridStyle}">${cells((t) => m.renderTask(t, ctx))}</div>
+      <div class="grid" style="${gridStyle}">${cells}</div>
       ${footer}
     </section>`;
-
-  if (state.answers) {
-    html += `
-    <section class="page answer-key">
-      <header class="sheet-header">
-        <h1 class="instruction">Klucz odpowiedzi — ${escapeHtml(m.name.toLowerCase())}</h1>
-      </header>
-      <div class="grid" style="${gridStyle}">${cells((t) => m.renderAnswer(t, ctx))}</div>
-      ${footer}
-    </section>`;
-  }
-  return html;
 }

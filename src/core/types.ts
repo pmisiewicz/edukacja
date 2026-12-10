@@ -31,6 +31,8 @@ export interface NumberOptionDef extends OptionBase {
 export interface TextOptionDef extends OptionBase {
   type: 'text';
   placeholder?: string;
+  /** Several lines (textarea) instead of a one-line input. */
+  multiline?: boolean;
   maxLength: number;
   default: string;
 }
@@ -65,6 +67,8 @@ export interface TaskModule<P = unknown> {
   /** Allowed numbers of tasks per page. */
   counts: number[];
   defaultCount: number;
+  /** Hide the "number of tasks" picker for these options (e.g. when the page holds whole texts). */
+  hideCount?(options: Options): boolean;
   /** Show task numbers (1., 2., ...) in cells. Default true. */
   numbered?: boolean;
   defaultInstruction(options: Options): string;
@@ -72,8 +76,6 @@ export interface TaskModule<P = unknown> {
   generate(rng: Rng, count: number, options: Options): P[];
   /** HTML (usually inline SVG + answer field) of a single task for the pupil. */
   renderTask(task: P, ctx: RenderContext): string;
-  /** HTML of the solved task for the answer key. */
-  renderAnswer(task: P, ctx: RenderContext): string;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

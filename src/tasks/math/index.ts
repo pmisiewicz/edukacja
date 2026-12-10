@@ -53,5 +53,4 @@ export const mathModule: TaskModule<MathTask> = {
   },
 
   renderTask: (t) => row(t, '<span class="box wide"></span>'),
-  renderAnswer: (t) => row(t, `<span class="result">${t.result}</span>`),
 };

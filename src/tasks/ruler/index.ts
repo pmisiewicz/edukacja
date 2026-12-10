@@ -84,7 +84,4 @@ export const rulerModule: TaskModule<RulerTask> = {
       : '<span class="box wide"></span><span class="unit">cm</span>';
     return `<div class="figure">${rulerSvg(t, getBool(ctx.options, 'guides'), ctx.color)}</div><div class="answer roomy">${answer}</div>`;
   },
-
-  renderAnswer: (t, ctx) =>
-    `<div class="figure">${rulerSvg(t, getBool(ctx.options, 'guides'), ctx.color)}</div><div class="answer roomy prompt">${formatLength(t.length)}</div>`,
 };

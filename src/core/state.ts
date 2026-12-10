@@ -11,7 +11,6 @@ export interface TaskSettings {
 export interface AppState {
   task: string;
   seed: string;
-  answers: boolean;
   color: boolean;
   perTask: Record<string, TaskSettings>;
 }
@@ -61,7 +60,6 @@ export function loadState(
   const state: AppState = {
     task,
     seed: sanitizeSeed(params.get('s')) ?? makeSeed(),
-    answers: params.has('ans') ? params.get('ans') === '1' : saved.answers === true,
     color: params.has('col') ? params.get('col') === '1' : saved.color === true,
     perTask,
   };
@@ -101,13 +99,12 @@ export function stateToQuery(state: AppState, m: AnyTaskModule): string {
     p.set(`o_${d.key}`, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
   }
   if (ts.instruction) p.set('i', ts.instruction);
-  p.set('ans', state.answers ? '1' : '0');
   p.set('col', state.color ? '1' : '0');
   return p.toString();
 }
 
 /** What goes to localStorage: everything except the seed. */
 export function serializeSettings(state: AppState): string {
-  const { task, answers, color, perTask } = state;
-  return JSON.stringify({ task, answers, color, perTask });
+  const { task, color, perTask } = state;
+  return JSON.stringify({ task, color, perTask });
 }

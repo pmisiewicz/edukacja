@@ -32,7 +32,6 @@ describe('state', () => {
     const s = loadState(modules, '', null, seed);
     s.task = 'math';
     s.seed = 'zz9';
-    s.answers = true;
     s.perTask.math.count = 60;
     s.perTask.math.options.maxResult = 100;
     s.perTask.math.options.ops = 'sub';
@@ -40,7 +39,6 @@ describe('state', () => {
     const back = loadState(modules, `?${query}`, null, seed);
     expect(back.task).toBe('math');
     expect(back.seed).toBe('zz9');
-    expect(back.answers).toBe(true);
     expect(back.perTask.math).toEqual(s.perTask.math);
   });
 

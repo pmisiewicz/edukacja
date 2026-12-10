@@ -104,13 +104,11 @@ function calendarTable(t: CalendarTask, color: boolean): string {
   </table>`;
 }
 
-function render(t: CalendarTask, color: boolean, answers: boolean): string {
+function render(t: CalendarTask, color: boolean): string {
   const items = t.questions
     .map(
       (q) =>
-        `<li><span class="q">${escapeHtml(q.q)}</span>${
-          answers ? `<span class="a filled">${escapeHtml(q.a)}</span>` : '<span class="a"></span>'
-        }</li>`,
+        `<li><span class="q">${escapeHtml(q.q)}</span><span class="a"></span></li>`,
     )
     .join('');
   return `<div class="calendar-task">${calendarTable(t, color)}<ol class="calendar-questions">${items}</ol></div>`;
@@ -139,6 +137,5 @@ export const calendarModule: TaskModule<CalendarTask> = {
 
   generate: (rng, count, o) => generateCalendarTasks(rng, count, Number(getString(o, 'questions'))),
 
-  renderTask: (t, ctx) => render(t, ctx.color, false),
-  renderAnswer: (t, ctx) => render(t, ctx.color, true),
+  renderTask: (t, ctx) => render(t, ctx.color),
 };

@@ -100,13 +100,13 @@ export interface PatternTask {
   pattern: string;
 }
 
-function patternRow(t: PatternTask, traceShare: number, full: boolean, ctx: RenderContext): string {
+function patternRow(t: PatternTask, traceShare: number, ctx: RenderContext): string {
   const p = PATTERNS.find((x) => x.id === t.pattern) ?? PATTERNS[0];
   const width = rowWidth(ROW_H, ctx.cellAspect);
   const x0 = 4;
   const units = Math.floor((width - 2 * x0) / p.unit);
   const solidUnits = Math.max(1, Math.round(16 / p.unit)); // ~16 units wide of model
-  const traceUnits = full ? units - solidUnits : Math.max(1, Math.round(units * traceShare) - solidUnits);
+  const traceUnits = Math.max(1, Math.round(units * traceShare) - solidUnits);
 
   const segment = (from: number, n: number) => {
     if (n <= 0) return '';
@@ -119,7 +119,7 @@ function patternRow(t: PatternTask, traceShare: number, full: boolean, ctx: Rend
   const body =
     lines(width, [{ y: TOP }, { y: MID, dashed: true }, { y: BOTTOM, strong: true }]) +
     `<path d="${segment(0, solidUnits)}" fill="none" ${SOLID} stroke-linejoin="round"/>` +
-    `<path d="${segment(solidUnits, traceUnits)}" fill="none" ${full ? SOLID : TRACE} stroke-linejoin="round"/>`;
+    `<path d="${segment(solidUnits, traceUnits)}" fill="none" ${TRACE} stroke-linejoin="round"/>`;
   return rowSvg(width, ROW_H, body);
 }
 
@@ -164,6 +164,5 @@ export const patternsModule: TaskModule<PatternTask> = {
   },
 
   renderTask: (t, ctx) =>
-    `<div class="figure">${patternRow(t, traceFraction(getString(ctx.options, 'trace')), false, ctx)}</div>`,
-  renderAnswer: (t, ctx) => `<div class="figure">${patternRow(t, 1, true, ctx)}</div>`,
+    `<div class="figure">${patternRow(t, traceFraction(getString(ctx.options, 'trace')), ctx)}</div>`,
 };
