@@ -233,6 +233,7 @@ export const spellingModule: TaskModule<DictationTask> = {
         ...TEXTS.map((t) => ({ value: t.id, label: `${LENGTH_LABEL[t.length]}: ${t.title}` })),
       ],
       default: 'random',
+      disabledWhen: (o) => custom(o) !== '',
     },
     {
       type: 'select',
@@ -244,6 +245,7 @@ export const spellingModule: TaskModule<DictationTask> = {
         { value: 'long', label: 'Długie (1 na stronie)' },
       ],
       default: 'medium',
+      disabledWhen: (o) => custom(o) !== '' || chosen(o) !== undefined,
     },
     {
       type: 'select',

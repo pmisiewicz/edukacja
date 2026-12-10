@@ -893,6 +893,9 @@ legend {
   color: var(--muted);
   white-space: nowrap;
 }
+.field.disabled {
+  opacity: 0.45;
+}
 .field textarea {
   resize: vertical;
   font-size: 14px;

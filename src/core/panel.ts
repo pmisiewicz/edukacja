@@ -109,12 +109,15 @@ export function renderPanel(root: HTMLElement, modules: AnyTaskModule[], state: 
       input.addEventListener('change', () => h.change((s) => (s.perTask[m.id].options[d.key] = input.value), true));
       optionControls.push(field(d.label, input));
     } else {
-      optionControls.push(
-        field(
-          d.label,
-          select(d.choices, String(ts.options[d.key]), (v) => h.change((s) => (s.perTask[m.id].options[d.key] = v), true)),
-        ),
+      const control = select(d.choices, String(ts.options[d.key]), (v) =>
+        h.change((s) => (s.perTask[m.id].options[d.key] = v), true),
       );
+      const row = field(d.label, control);
+      if (d.disabledWhen?.(ts.options)) {
+        control.disabled = true;
+        row.classList.add('disabled');
+      }
+      optionControls.push(row);
     }
   }
 

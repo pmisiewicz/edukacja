@@ -6,6 +6,8 @@ export type Options = Record<string, OptionValue>;
 interface OptionBase {
   key: string;
   label: string;
+  /** Greys the control out when it has no effect with the current options. */
+  disabledWhen?(options: Options): boolean;
 }
 
 export interface SelectOptionDef extends OptionBase {
