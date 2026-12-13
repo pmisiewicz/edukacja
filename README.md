@@ -15,6 +15,7 @@ Online: https://pmisiewicz.github.io/edukacja/
 
 **Matematyka**
 - **Działania matematyczne** — dodawanie/odejmowanie, zakresy liczb i wyniku, do 60 działań na stronie.
+- **Wagoniki** — ciągi liczb co stały krok (rosnące, malejące lub mieszane): uzupełnij puste wagony; krok, zakres liczb, liczba wagonów i poziom trudności.
 - **Pieniądze** — policz monety i banknoty (złote, opcjonalnie grosze).
 
 **Pisanie**

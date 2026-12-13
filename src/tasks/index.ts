@@ -7,6 +7,7 @@ import { moneyModule } from './money';
 import { rulerModule } from './ruler';
 import { scaleModule } from './scale';
 import { thermometerModule } from './thermometer';
+import { trainModule } from './train';
 import { lettersModule } from './writing/letters';
 import { patternsModule } from './writing/patterns';
 import { spellingModule } from './spelling';
@@ -20,6 +21,7 @@ export const modules: AnyTaskModule[] = [
   rulerModule,
   scaleModule,
   mathModule,
+  trainModule,
   moneyModule,
   patternsModule,
   lettersModule,
